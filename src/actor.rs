@@ -409,15 +409,15 @@ pub trait Actor: Sized + Send + 'static {
         async { Ok(()) }
     }
 
-    /// Awaits the next signal typically from the mailbox.
+    /// Waits for the next signal from the mailbox.
     ///
-    /// This can be overwritten for more advanced actor behaviour, such as awaiting multiple channels, etc.
-    /// The return value is a signal which will be handled by the actor.
+    /// Override this method to wait on other sources as well. Clone `actor_ref`
+    /// only if you need to keep it after this call returns.
     #[allow(unused_variables)]
     #[inline]
     fn next(
         &mut self,
-        actor_ref: WeakActorRef<Self>,
+        actor_ref: &WeakActorRef<Self>,
         mailbox_rx: &mut MailboxReceiver<Self>,
     ) -> impl Future<Output = Result<Option<Signal<Self>>, Self::Error>> + Send {
         async move { Ok(mailbox_rx.recv().await) }
