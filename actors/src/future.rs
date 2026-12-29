@@ -40,7 +40,7 @@ where
 
     async fn next(
         &mut self,
-        _: WeakActorRef<Self>,
+        _: &WeakActorRef<Self>,
         mailbox_rx: &mut MailboxReceiver<Self>,
     ) -> Result<Option<Signal<Self>>, Self::Error> {
         tokio::select! {

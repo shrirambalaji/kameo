@@ -58,7 +58,7 @@ where
         &mut self,
         mailbox_rx: &mut MailboxReceiver<A>,
     ) -> ControlFlow<ActorStopReason, Signal<A>> {
-        let res = AssertUnwindSafe(self.state.next(self.actor_ref.clone(), mailbox_rx))
+        let res = AssertUnwindSafe(self.state.next(&self.actor_ref, mailbox_rx))
             .catch_unwind()
             .await;
         match res {

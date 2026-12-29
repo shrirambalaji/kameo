@@ -84,7 +84,7 @@ impl Actor for Scheduler {
 
     async fn next(
         &mut self,
-        _actor_ref: WeakActorRef<Self>,
+        _actor_ref: &WeakActorRef<Self>,
         mailbox_rx: &mut MailboxReceiver<Self>,
     ) -> Result<Option<Signal<Self>>, Self::Error> {
         loop {
